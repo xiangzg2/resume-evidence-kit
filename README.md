@@ -1,5 +1,7 @@
 # 简历证据链自检 · resume-evidence-kit
 
+**English TL;DR:** A free, evidence-first resume checklist. For every number on a CV, ask: what is the baseline, how was it defined and evidenced, and which part did you own? The page includes before/after examples, five interview follow-up prompts, and a pre-submission checklist. No guaranteed outcomes and no invented experience. This is a personal project by [@xiangzg2](https://github.com/xiangzg2); a paid Chinese WorkBuddy extension is disclosed below.
+
 > 不编经历，不猜数字；先证据，后表达。
 
 面向秋招、春招、转行与社招的免费自查页。由个人开发者 gooen 制作；**不是保过服务，不代写虚假经历**。
