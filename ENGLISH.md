@@ -4,6 +4,8 @@
 
 A free English edition of a checklist originally written for Chinese-speaking campus and early-career applicants. Examples are synthetic — replace them with your own verifiable experience. This is not a guarantee of an interview or a job.
 
+**Try the [interactive Resume Evidence Builder](https://xiangzg2.github.io/resume-evidence-kit/resume-evidence-builder.html)** — fill in your own verified facts, get a draft bullet, and see what is still missing before you send it. Free, no sign-up, nothing is sent.
+
 ## 1. Baseline — compared with what?
 
 “Increased by 30%” needs a reference point: the previous period, the same period last year, another team, or the target?
