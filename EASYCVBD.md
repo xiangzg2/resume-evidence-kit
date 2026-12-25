@@ -1,6 +1,6 @@
 # A 5-minute résumé evidence self-check
 
-**For Easy CV BD readers.** Adapted from the free *Resume Evidence Checklist* by gooen ([@xiangzg2](https://github.com/xiangzg2)). Thanks to Easy CV BD for suggesting the 30-second consistency check.
+**For [Easy CV BD](https://easycvbd.com/resume) readers.** Adapted from the free *Resume Evidence Checklist* by gooen ([@xiangzg2](https://github.com/xiangzg2)). Thanks to Easy CV BD for suggesting the 30-second consistency check.
 
 A number on a résumé is a claim. Before you write “increased by 30%”, ask four questions.
 
@@ -18,9 +18,11 @@ Were you part of a team? Did you propose the idea, design it, execute it or revi
 
 ## 4. Consistency — does it hold together?
 
-Does the same number appear the same way on your CV, on your profile, and in how you say it out loud? Say it aloud for 30 seconds without notes. If the story changes between versions, check the evidence before you change the wording.
+Does the same number appear the same way on your CV, on your profile, and in how you say it out loud? Say it aloud for 30 seconds without notes. If the story changes between versions, check the evidence before you change the wording. After using AI to tailor a CV, compare it with your original for dates, job titles and verbs (“helped” → “led”), not just metrics.
 
-## Before and after — a synthetic example
+## Before and after — two small synthetic examples
+
+### When you have a number to prove
 
 **Before:**
 
@@ -33,6 +35,18 @@ Missing: the baseline, the sample, the method, and what this person actually did
 > Designed and ran 3 user follow-up rounds (n = [confirm], 5-point scale); average score moved from [confirm] to [confirm]. I designed the questionnaire, ran the outreach, and summarised the results.
 
 If a number cannot be verified, use `[confirm]` or leave it out. Do not invent a figure that sounds plausible. You can still make the bullet specific: describe the real problem, your action, the scope, and the deliverable.
+
+### When you do not have a formal job title
+
+**Before:**
+
+> Helped 30–40 customers a day at a family shop.
+
+**After (a template — fill the brackets only with facts you have verified):**
+
+> Greeted an average of [confirm: 30–40] customers a day during [confirm: which period] at our family shop, compared with [confirm: a normal-day count or the previous period]. I personally [confirm: what you handled, for example took orders and answered product questions] and [confirm: one result or record that can be checked].
+
+**A count you can explain beats a percentage you cannot.**
 
 ## Before you submit
 
