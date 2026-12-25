@@ -57,4 +57,6 @@ If a number cannot be verified, use `[confirm]` or leave it out. Do not invent a
 
 **Want the full checklist?** The free English page includes the four-question approach, five interview follow-up prompts, and a pre-submission checklist: [https://xiangzg2.github.io/resume-evidence-kit/ENGLISH.html](https://xiangzg2.github.io/resume-evidence-kit/ENGLISH.html)
 
+**Want to build your own bullet?** Try the [free interactive Resume Evidence Builder](https://xiangzg2.github.io/resume-evidence-kit/resume-evidence-builder.html). It runs in your browser and does not send or save your answers.
+
 *No guaranteed outcomes and no invented experience. The Chinese page links an optional paid WorkBuddy extension; the English checklist is free and needs no sign-up.*
