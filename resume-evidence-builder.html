@@ -105,7 +105,7 @@
 
         <div class="actions">
           <button class="primary" type="submit">Build my evidence bullet</button>
-          <button class="secondary" type="button" id="reset">Clear</button>
+          <button class="secondary" type="button" id="clearBtn">Clear</button>
         </div>
       </form>
 
@@ -171,7 +171,7 @@
       }
 
       input.addEventListener("submit", e => { e.preventDefault(); build(); });
-      $("reset").addEventListener("click", () => {
+      $("clearBtn").addEventListener("click", () => {
         input.reset(); bullet.classList.add("hidden"); empty.classList.remove("hidden"); copy.classList.add("hidden");
         status.textContent = ""; warn.classList.add("hidden"); warn.textContent = "";
         $("before").focus();
