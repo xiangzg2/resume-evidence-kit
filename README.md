@@ -4,6 +4,8 @@
 
 **English checklist:** [Read the full English version](./ENGLISH.md) — includes the 30-second consistency check suggested by Easy CV BD.
 
+**Free interactive tool:** [Resume Evidence Builder](./resume-evidence-builder.html) — fill in verified facts, get a draft bullet and see what is still missing. No sign-up; nothing is sent or saved.
+
 > 不编经历，不猜数字；先证据，后表达。
 
 面向秋招、春招、转行与社招的免费自查页。由个人开发者 gooen 制作；**不是保过服务，不代写虚假经历**。
