@@ -41,6 +41,11 @@
 - 在 WorkBuddy 打开：[付费版分享页](https://www.workbuddy.cn/share/asset?shareCode=GtCjp3IfP2v2UYA7LQ9qpr&sig=Uhyxef29AXkIssW_)
 - 或在 WorkBuddy 市场搜索：**简历证据链优化与面试预演**
 
+**《简历证据链与面试预演教练》**：已通过审核并公开发布的专家版（1 元/无限次，价格以商品页为准），按目标岗位做证据链体检、诚实改写并做面试追问预演；不保过。想先试基础版可看上面的付费技能，也可以只使用免费自检。
+
+- 在 WorkBuddy 打开：[专家版分享页](https://www.workbuddy.cn/share/asset?shareCode=tu1VfdRHp6CCD9XoQI1tRb&sig=n0i2DtTaCbfCIJmd)
+- 或在 WorkBuddy 市场搜索：**简历证据链与面试预演教练**
+
 ## 视频讲解
 
 [Bilibili：秋招简历写“精通”前，先答这 3 个问题](https://www.bilibili.com/video/BV1GmUSzNE8o)
