@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="免费的简历数字证据自检工具：把能证实的事实整理成可核对的简历句子，并提醒你还缺什么。不上传、不保存。">
+  <title>简历数字证据自检 — 免费五分钟交互工具</title>
+  <style>
+    :root { color-scheme: light; --ink:#17211b; --muted:#58645c; --paper:#fffdf7; --line:#d7d9cd; --accent:#176b51; --accent-2:#e4f1df; --warn:#8b3c1c; --warn-bg:#fff2e8; }
+    * { box-sizing:border-box; } html { font-size:18px; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif; line-height:1.6; }
+    a { color:var(--accent); } .top { max-width:1020px; margin:0 auto; padding:1rem 1.25rem; display:flex; gap:.8rem; flex-wrap:wrap; justify-content:space-between; align-items:center; font-size:.83rem; }
+    .top a { font-weight:700; text-decoration:none; } .tag { border:1px solid var(--line); border-radius:999px; padding:.18rem .65rem; color:var(--muted); background:#fff; }
+    main { max-width:1020px; margin:0 auto; padding:0 1.25rem 5rem; } .hero { padding:2.2rem 0 1.3rem; max-width:790px; }
+    .kicker { font-size:.78rem; letter-spacing:.11em; text-transform:uppercase; color:var(--accent); font-weight:800; margin:0 0 .55rem; }
+    h1 { font-family:Georgia,"Noto Serif SC","Songti SC",serif; font-size:clamp(2.1rem,5.7vw,4rem); line-height:1.08; letter-spacing:-.03em; margin:0 0 1rem; text-wrap:balance; }
+    .lede { font-size:1.08rem; max-width:660px; color:var(--muted); margin:0; }
+    .grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr); gap:1.2rem; align-items:start; margin-top:1.6rem; }
+    .panel { border:1px solid var(--line); border-radius:16px; background:#fff; padding:1.2rem; } .panel h2 { margin:0 0 .15rem; font-size:1.15rem; }
+    .panel .sub { color:var(--muted); font-size:.82rem; margin:0 0 1rem; }
+    fieldset { border:0; border-top:1px solid var(--line); padding:1rem 0 0; margin:1rem 0 0; }
+    legend { padding:0 .45rem 0 0; font-size:.74rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); font-weight:800; }
+    .question { margin:.7rem 0 0; } label { display:block; font-weight:700; font-size:.9rem; margin:0 0 .27rem; }
+    label .hint { display:block; font-weight:400; color:var(--muted); font-size:.77rem; margin:.15rem 0 .35rem; }
+    input[type=text], textarea { width:100%; border:1px solid #bfc6ba; border-radius:8px; padding:.6rem .68rem; font:inherit; font-size:.9rem; color:var(--ink); background:#fffefb; }
+    textarea { min-height:4.6em; resize:vertical; } input:focus-visible, textarea:focus-visible, button:focus-visible { outline:3px solid #acd8bf; outline-offset:2px; }
+    .two { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; } .checks { display:grid; gap:.45rem; margin-top:.8rem; }
+    .check { display:flex; gap:.55rem; align-items:flex-start; font-size:.86rem; margin:0; } .check input { margin-top:.25rem; accent-color:var(--accent); flex:0 0 auto; }
+    button { border:0; border-radius:999px; font:inherit; font-weight:800; cursor:pointer; } .primary { padding:.7rem 1.15rem; color:#fff; background:var(--accent); font-size:.9rem; }
+    .secondary { padding:.55rem .9rem; color:var(--accent); background:var(--accent-2); font-size:.8rem; } .actions { display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; margin-top:1rem; }
+    .output-wrap { position:sticky; top:1rem; } .out { border:1px solid #a8c7b2; border-radius:16px; background:var(--accent-2); padding:1.15rem; min-height:11rem; }
+    .out h2 { margin:0 0 .4rem; font-size:1.15rem; } .out p { margin:.45rem 0; }
+    #bullet { display:block; white-space:pre-wrap; font-family:Georgia,"Noto Serif SC","Songti SC",serif; font-size:1.05rem; line-height:1.6; background:#fff; border:1px solid #bbd6c4; border-radius:10px; padding:.85rem; min-height:5.5rem; }
+    #status { color:var(--muted); font-size:.81rem; margin:.65rem 0 0; } .why { margin-top:1rem; border:1px dashed #a9bfad; border-radius:12px; padding:.85rem 1rem; font-size:.83rem; background:#fbfcf5; }
+    .why strong { display:block; margin-bottom:.2rem; } .warn { color:var(--warn); background:var(--warn-bg); border:1px solid #e2b797; border-radius:10px; padding:.6rem .75rem; font-size:.8rem; margin-top:.75rem; }
+    .foot { margin-top:1.4rem; color:var(--muted); font-size:.8rem; } .foot p { margin:.55rem 0; } .hidden { display:none; }
+    @media (max-width:760px) { .grid { grid-template-columns:1fr; } .output-wrap { position:static; } }
+  </style>
+</head>
+<body>
+  <div class="top"><span><a href="./">简历证据链自检</a> · <a href="resume-evidence-builder.html" lang="en">English</a></span><span class="tag">免费 · 无需登录 · 只在你的浏览器运行</span></div>
+  <main>
+    <header class="hero">
+      <p class="kicker">五分钟自检</p>
+      <h1>把简历上的一个数字，变成你经得起追问的证据。</h1>
+      <p class="lede">只填你能证实的事实。工具会帮你整理成一句可核对的中文 bullet，并在你提交之前提醒还缺什么。</p>
+    </header>
+
+    <div class="grid">
+      <form id="evidence-form" class="panel" novalidate>
+        <h2>你的证据</h2>
+        <p class="sub">内容只留在当前标签页；不上传，也不保存。</p>
+        <fieldset><legend>1 · 基线：和什么相比？</legend>
+          <div class="two">
+            <div class="question"><label for="before">之前 — 对比基准<span class="hint">例如：上学期 2.8 分（5 分制）</span></label><input id="before" type="text" autocomplete="off" placeholder="2.8"></div>
+            <div class="question"><label for="after">之后 — 测得的结果<span class="hint">例如：本学期 3.6 分（5 分制）</span></label><input id="after" type="text" autocomplete="off" placeholder="3.6"></div>
+          </div>
+        </fieldset>
+        <fieldset><legend>2 · 口径与证据</legend>
+          <div class="question"><label for="metric">到底在衡量什么？<span class="hint">写明分制或单位，而不只是一个百分比。</span></label><input id="metric" type="text" autocomplete="off" placeholder="平均满意度（5 分制）"></div>
+          <div class="question"><label for="evidence">哪份记录能证明？<span class="hint">问卷名、样本量、统计期、报告链接或原始记录。</span></label><textarea id="evidence" placeholder="42 份回复，2026 年 3–5 月；问卷与汇总报告"></textarea></div>
+        </fieldset>
+        <fieldset><legend>3 · 归属：你本人做了什么？</legend>
+          <div class="question"><label for="action">你具体做了什么？<span class="hint">用动词开头，范围写实。</span></label><input id="action" type="text" autocomplete="off" placeholder="设计并执行 3 轮用户回访"></div>
+          <div class="question"><label for="ownership">哪一部分是你本人完成的？<span class="hint">写清你的部分；团队结果请说明团队。</span></label><textarea id="ownership" placeholder="我设计了问卷、实际执行回访并汇总结果。同学维护了数据看板。"></textarea></div>
+        </fieldset>
+        <fieldset><legend>4 · 一致性</legend>
+          <div class="checks">
+            <label class="check"><input id="say" type="checkbox"><span>不用稿子，我能用 30 秒讲清这个数字。</span></label>
+            <label class="check"><input id="compare" type="checkbox"><span>如果用了 AI 改写，我把修改版和原版对照了日期、职位与动词，不只是数字。</span></label>
+          </div>
+        </fieldset>
+        <div class="actions"><button class="primary" type="submit">生成证据句</button><button class="secondary" type="button" id="clearBtn">清空</button></div>
+      </form>
+
+      <aside class="output-wrap" aria-label="你的草稿句">
+        <div class="out">
+          <h2>你的草稿句</h2>
+          <p id="empty">填好左边的格子，然后按「生成证据句」。只写你能证实的事实；无法核验的内容就改成 [待确认] 或删掉。</p>
+          <output id="bullet" class="hidden" aria-live="polite"></output>
+          <p id="status" aria-live="polite"></p>
+          <div id="warn" class="warn hidden"></div>
+          <div class="actions"><button type="button" class="secondary hidden" id="copy">复制这句</button></div>
+          <p class="why"><strong>30 秒测试</strong>不用稿子，把这句话读出来。如果你讲出了上面没填的事实，先回去核对记录，再投。</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="foot">
+      <p>这个工具只整理你输入的内容，不核验事实，也不替你编造经历。不能核实的数字，请写 <code>[待确认]</code> 或删掉。<strong>能说清楚的计数，胜过你证明不了的百分比。</strong></p>
+      <p>一致性检查来自 <a href="https://easycvbd.com/resume">Easy CV BD</a> 的建议。背景与更多例子：<a href="./">中文速查页</a> · <a href="ENGLISH.html" lang="en">English checklist</a> · <a href="EASYCVBD.html" lang="en">Easy CV BD reader version</a>。</p>
+    </div>
+  </main>
+  <script>
+    (function () {
+      "use strict";
+      const $ = id => document.getElementById(id);
+      const fields = ["before", "after", "metric", "evidence", "action", "ownership"];
+      const names = { before:"之前的值", after:"之后的值", metric:"指标", evidence:"证据", action:"你做了什么", ownership:"你的负责部分" };
+      const input = $("evidence-form"), bullet = $("bullet"), empty = $("empty"), status = $("status"), warn = $("warn"), copy = $("copy");
+      const trim = s => String(s || "").replace(/\s+/g, " ").trim();
+      const clean = s => s.replace(/[。.\s]+$/, "");
+      const missing = () => fields.filter(id => !trim($(id).value));
+      function build() {
+        const miss = missing();
+        if (miss.length) {
+          bullet.classList.add("hidden"); empty.classList.remove("hidden"); copy.classList.add("hidden");
+          empty.textContent = "填好左边的格子，然后按「生成证据句」。只写你能证实的事实；无法核验的内容就改成 [待确认] 或删掉。";
+          status.textContent = "还缺 " + miss.length + " 项。";
+          warn.classList.remove("hidden");
+          warn.textContent = "缺少：" + miss.map(id => names[id]).join("、") + "。不要用猜的或听起来合理的数字补空。";
+          if (!trim($("before").value) && trim($("after").value)) warn.textContent += " 没有基线，就不要写涨幅百分比；改用一个你能讲清楚的计数。";
+          return;
+        }
+        const act = clean(trim($("action").value));
+        let sentence = act + "。" + trim($("metric").value) + "从 " + trim($("before").value) + " 到 " + trim($("after").value) + "（" + trim($("evidence").value) + "）。";
+        sentence += clean(trim($("ownership").value)) + "。";
+        bullet.textContent = sentence;
+        bullet.classList.remove("hidden"); empty.classList.add("hidden"); copy.classList.remove("hidden");
+        status.textContent = "这只是草稿——投递前逐项核对每个数字与说法。";
+        const todo = [];
+        if (!$("say").checked) todo.push("不用稿子做 30 秒口述");
+        if (!$("compare").checked) todo.push("如果文字被 AI 改过，拿原版对照日期、职位和动词");
+        warn.classList.remove("hidden");
+        warn.textContent = todo.length ? "投递前：" + todo.join("；") + "。" : "四问都已确认。投递前再口头读一遍。";
+      }
+      input.addEventListener("submit", e => { e.preventDefault(); build(); });
+      $("clearBtn").addEventListener("click", () => {
+        input.reset(); bullet.classList.add("hidden"); empty.classList.remove("hidden"); copy.classList.add("hidden");
+        status.textContent = ""; warn.classList.add("hidden"); warn.textContent = "";
+        $("before").focus();
+      });
+      copy.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(bullet.textContent); status.textContent = "已复制。"; }
+        catch (_) { status.textContent = "请选中上面的句子，在浏览器里复制。"; }
+      });
+    })();
+  </script>
+</body>
+</html>
