@@ -55,6 +55,7 @@ Thanks to Easy CV BD (`easycvbd.com/resume`) for suggesting this in a public dis
 1. Does the same number appear the same way on your CV, your profile, and in your spoken answer?
 2. Say it aloud for 30 seconds without notes. If it falls apart, the problem is usually the evidence, not your delivery.
 3. Check the baseline, definition, and ownership again when the story changes between versions.
+4. After using AI to tailor a CV, compare it with your original for dates, job titles, and verbs (“helped” → “led”), not just metrics.
 
 ## Five interview prompts to rehearse
 
