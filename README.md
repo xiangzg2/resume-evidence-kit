@@ -6,6 +6,8 @@
 
 **Free interactive tool:** [Resume Evidence Builder](./resume-evidence-builder.html) — fill in verified facts, get a draft bullet and see what is still missing. No sign-up; nothing is sent or saved.
 
+**免费中文交互工具：** [简历数字证据自检器](./resume-evidence-builder-zh.html) — 把能证实的事实整理成可核对的一句话，并提示缺什么。无需登录，不上传、不保存。
+
 > 不编经历，不猜数字；先证据，后表达。
 
 面向秋招、春招、转行与社招的免费自查页。由个人开发者 gooen 制作；**不是保过服务，不代写虚假经历**。
