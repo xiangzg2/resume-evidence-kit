@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A free, no-sign-up browser tool for turning a résumé metric into an evidence-based, self-checkable bullet.">
+  <title>Résumé Evidence Builder — free five-minute self-check</title>
+  <style>
+    :root { color-scheme: light; --ink:#17211b; --muted:#58645c; --paper:#fffdf7; --line:#d7d9cd; --accent:#176b51; --accent-2:#e4f1df; --warn:#8b3c1c; --warn-bg:#fff2e8; }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.55; }
+    a { color:var(--accent); }
+    .top { max-width:1020px; margin:0 auto; padding:1rem 1.25rem; display:flex; gap:.8rem; flex-wrap:wrap; justify-content:space-between; align-items:center; font-size:.83rem; }
+    .top a { font-weight:700; text-decoration:none; }
+    .tag { border:1px solid var(--line); border-radius:999px; padding:.18rem .65rem; color:var(--muted); background:#fff; }
+    main { max-width:1020px; margin:0 auto; padding:0 1.25rem 5rem; }
+    .hero { padding:2.2rem 0 1.3rem; max-width:780px; }
+    .kicker { font-size:.78rem; letter-spacing:.11em; text-transform:uppercase; color:var(--accent); font-weight:800; margin:0 0 .55rem; }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-size:clamp(2.25rem, 6vw, 4.35rem); line-height:1.02; letter-spacing:-.035em; margin:0 0 1rem; text-wrap:balance; }
+    .lede { font-size:1.08rem; max-width:650px; color:var(--muted); margin:0; }
+    .grid { display:grid; grid-template-columns:minmax(0, 1.2fr) minmax(280px, .8fr); gap:1.2rem; align-items:start; margin-top:1.6rem; }
+    .panel { border:1px solid var(--line); border-radius:16px; background:#fff; padding:1.2rem; }
+    .panel h2 { margin:0 0 .15rem; font-size:1.15rem; }
+    .panel .sub { color:var(--muted); font-size:.82rem; margin:0 0 1rem; }
+    fieldset { border:0; border-top:1px solid var(--line); padding:1rem 0 0; margin:1rem 0 0; }
+    legend { padding:0 .45rem 0 0; font-size:.74rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); font-weight:800; }
+    .question { margin:.7rem 0 0; }
+    label { display:block; font-weight:700; font-size:.88rem; margin:0 0 .27rem; }
+    label .hint { display:block; font-weight:400; color:var(--muted); font-size:.77rem; margin:.15rem 0 .35rem; }
+    input[type=text], textarea { width:100%; border:1px solid #bfc6ba; border-radius:8px; padding:.6rem .68rem; font:inherit; font-size:.9rem; color:var(--ink); background:#fffefb; }
+    textarea { min-height:4.6em; resize:vertical; }
+    input:focus-visible, textarea:focus-visible, button:focus-visible { outline:3px solid #acd8bf; outline-offset:2px; }
+    .two { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; }
+    .checks { display:grid; gap:.45rem; margin-top:.8rem; }
+    .check { display:flex; gap:.55rem; align-items:flex-start; font-size:.84rem; margin:0; }
+    .check input { margin-top:.22rem; accent-color:var(--accent); flex:0 0 auto; }
+    button { border:0; border-radius:999px; font:inherit; font-weight:800; cursor:pointer; }
+    .primary { padding:.7rem 1.15rem; color:#fff; background:var(--accent); font-size:.89rem; }
+    .secondary { padding:.55rem .9rem; color:var(--accent); background:var(--accent-2); font-size:.8rem; }
+    .actions { display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; margin-top:1rem; }
+    .output-wrap { position:sticky; top:1rem; }
+    .out { border:1px solid #a8c7b2; border-radius:16px; background:var(--accent-2); padding:1.15rem; min-height:11rem; }
+    .out h2 { margin:0 0 .4rem; font-size:1.15rem; }
+    .out p { margin:.45rem 0; }
+    #bullet { display:block; white-space:pre-wrap; font-family:Georgia, "Times New Roman", serif; font-size:1.08rem; line-height:1.5; background:#fff; border:1px solid #bbd6c4; border-radius:10px; padding:.85rem; min-height:5.5rem; }
+    #status { color:var(--muted); font-size:.81rem; margin:.65rem 0 0; }
+    .why { margin-top:1rem; border:1px dashed #a9bfad; border-radius:12px; padding:.85rem 1rem; font-size:.83rem; background:#fbfcf5; }
+    .why strong { display:block; margin-bottom:.2rem; }
+    .warn { color:var(--warn); background:var(--warn-bg); border:1px solid #e2b797; border-radius:10px; padding:.6rem .75rem; font-size:.8rem; margin-top:.75rem; }
+    .foot { margin-top:1.4rem; color:var(--muted); font-size:.8rem; }
+    .foot p { margin:.55rem 0; }
+    .hidden { display:none; }
+    @media (max-width:760px) { .grid { grid-template-columns:1fr; } .output-wrap { position:static; } }
+    @media (prefers-reduced-motion:no-preference) { .full { animation:pop .2s ease-out; } @keyframes pop { from { transform:scale(.96); opacity:.6; } to { transform:scale(1); opacity:1; } } }
+  </style>
+</head>
+<body>
+  <div class="top"><a href="./">Resume Evidence Checklist</a><span class="tag">free · no sign-up · runs in your browser</span></div>
+  <main>
+    <header class="hero">
+      <p class="kicker">A five-minute self-check</p>
+      <h1>Turn a résumé claim into something you can defend.</h1>
+      <p class="lede">Fill in what you can prove. The builder turns it into a plain bullet — and shows you what is still missing before you send it.</p>
+    </header>
+
+    <div class="grid">
+      <form id="evidence-form" class="panel" novalidate>
+        <h2>Your evidence</h2>
+        <p class="sub">Everything stays in this tab; nothing is sent or saved.</p>
+
+        <fieldset>
+          <legend>1 · Baseline</legend>
+          <div class="two">
+            <div class="question"><label for="before">Before — the comparison point
+              <span class="hint">e.g. 2.8 out of 5, last quarter</span></label><input id="before" type="text" autocomplete="off" placeholder="2.8"></div>
+            <div class="question"><label for="after">After — the measured result
+              <span class="hint">e.g. 3.6 out of 5, this quarter</span></label><input id="after" type="text" autocomplete="off" placeholder="3.6"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2 · Definition &amp; evidence</legend>
+          <div class="question"><label for="metric">What is being measured?
+            <span class="hint">Name the scale or unit — not just a percentage.</span></label><input id="metric" type="text" autocomplete="off" placeholder="average satisfaction score (5-point scale)"></div>
+          <div class="question"><label for="evidence">What proves it?
+            <span class="hint">Survey name, sample size, period, report link or record.</span></label><textarea id="evidence" placeholder="42 responses, March–May 2026; questionnaire and summary report"></textarea></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>3 · Ownership</legend>
+          <div class="question"><label for="action">What did you actually do?
+            <span class="hint">Start with a verb and keep the scope honest.</span></label><input id="action" type="text" autocomplete="off" placeholder="Designed and ran 3 user follow-up rounds"></div>
+          <div class="question"><label for="ownership">Which part was yours — and only yours?
+            <span class="hint">Say what you did; name the team where relevant.</span></label><textarea id="ownership" placeholder="I designed the questionnaire, ran the outreach and summarised the results. A teammate maintained the dashboard."></textarea></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>4 · Consistency</legend>
+          <div class="checks">
+            <label class="check"><input id="say" type="checkbox"><span>I can explain this aloud for 30 seconds without notes.</span></label>
+            <label class="check"><input id="compare" type="checkbox"><span>After any AI edit, I compared dates, job titles and verbs with my original — not only the numbers.</span></label>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button class="primary" type="submit">Build my evidence bullet</button>
+          <button class="secondary" type="button" id="reset">Clear</button>
+        </div>
+      </form>
+
+      <aside class="output-wrap" aria-label="Your draft bullet">
+        <div class="out">
+          <h2>Your draft bullet</h2>
+          <p id="empty">Fill in the boxes, then press “Build my evidence bullet”. Use only facts you can support; replace or remove anything you cannot verify.</p>
+          <output id="bullet" class="hidden" aria-live="polite"></output>
+          <p id="status" aria-live="polite"></p>
+          <div id="warn" class="warn hidden"></div>
+          <div class="actions"><button type="button" class="secondary hidden" id="copy">Copy the bullet</button></div>
+          <p class="why"><strong>30-second test</strong>Read the bullet aloud without notes. If you add a fact that is not in your answers above, check the record before you submit.</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="foot">
+      <p>This tool formats what you enter; it does not verify facts or invent experience. If a number cannot be checked, write <code>[confirm]</code> or leave it out. A count you can explain beats a percentage you cannot.</p>
+      <p>The consistency check was suggested by <a href="https://easycvbd.com/resume">Easy CV BD</a>. More background: <a href="ENGLISH.html">the full free English checklist</a> and <a href="EASYCVBD.html">the five-minute Easy CV BD reader version</a>.</p>
+    </div>
+  </main>
+  <script>
+    (function () {
+      "use strict";
+      const $ = id => document.getElementById(id);
+      const fields = ["before", "after", "metric", "evidence", "action", "ownership"];
+      const input = $("evidence-form");
+      const bullet = $("bullet"), empty = $("empty"), status = $("status"), warn = $("warn"), copy = $("copy");
+      const trim = s => String(s || "").replace(/\s+/g, " ").trim();
+      const period = s => s.replace(/[.。\s]+$/, "");
+      const capital = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+
+      function missing() {
+        return fields.filter(id => !trim($(id).value));
+      }
+
+      function build() {
+        const miss = missing();
+        if (miss.length) {
+          bullet.classList.add("hidden"); empty.classList.remove("hidden"); copy.classList.add("hidden");
+          empty.textContent = "Fill in the boxes, then press “Build my evidence bullet”. Use only facts you can support; replace or remove anything you cannot verify.";
+          status.textContent = miss.length + " field" + (miss.length === 1 ? "" : "s") + " still missing.";
+          warn.classList.remove("hidden");
+          warn.textContent = "Missing: " + miss.map(id => ({before:"before value", after:"after value", metric:"what is measured", evidence:"what proves it", action:"what you did", ownership:"your part"}[id])).join(", ") + ". Do not fill gaps with a guessed number.";
+          if (!trim($("before").value) && trim($("after").value)) {
+            warn.textContent += " No baseline? Do not write a percentage; use a count you can explain.";
+          }
+          return;
+        }
+        const act = period(trim($("action").value));
+        const metric = trim($("metric").value);
+        let sentence = capital(act) + ". ";
+        sentence += capital(metric) + " moved from " + trim($("before").value) + " to " + trim($("after").value) + " (" + trim($("evidence").value) + "). ";
+        sentence += capital(period(trim($("ownership").value))) + ".";
+        bullet.textContent = sentence;
+        bullet.classList.remove("hidden"); empty.classList.add("hidden"); copy.classList.remove("hidden");
+        status.textContent = "Draft only — check every value and claim before submitting.";
+        warn.classList.remove("hidden");
+        const todo = [];
+        if (!$("say").checked) todo.push("do the 30-second spoken check without notes");
+        if (!$("compare").checked) todo.push("if AI edited the text, compare dates, job titles and verbs with your original");
+        warn.textContent = todo.length ? "Before you send: " + todo.join("; ") + "." : "All four questions answered. Read it aloud once more before sending.";
+      }
+
+      input.addEventListener("submit", e => { e.preventDefault(); build(); });
+      $("reset").addEventListener("click", () => {
+        input.reset(); bullet.classList.add("hidden"); empty.classList.remove("hidden"); copy.classList.add("hidden");
+        status.textContent = ""; warn.classList.add("hidden"); warn.textContent = "";
+        $("before").focus();
+      });
+      copy.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(bullet.textContent); status.textContent = "Copied."; }
+        catch (_) { status.textContent = "Select the bullet and copy it from your browser."; }
+      });
+    })();
+  </script>
+</body>
+</html>
